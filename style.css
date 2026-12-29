@@ -156,3 +156,131 @@ footer a:last-child { margin-left: auto; }
   footer { justify-content: center; }
   footer a:last-child { margin-left: 0; }
 }
+
+body.home { width: min(92%, 1120px); --space: clamp(3rem, 7vw, 5rem); }
+body.home article { max-width: none; margin: 0 auto; }
+body.home .hero, body.home .closing { text-align: center; padding-bottom: var(--space); }
+body.home .cover { height: clamp(190px, 39vw, 465px); margin-bottom: clamp(1.6rem, 3vw, 2.4rem); }
+body.home h1 { font-size: clamp(2rem, 5.1vw, 3.55rem); }
+body.home h2 { margin: 0; font-size: clamp(1.65rem, 3.5vw, 2.45rem); letter-spacing: -.03em; }
+body.home p { color: #634c40; text-wrap: pretty; }
+body.home .email { padding-inline: 2rem; }
+body.home .story, body.home .rooms, body.home .closing {
+  border-top: 1px solid var(--line);
+  padding-block: var(--space);
+}
+body.home .story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 5%;
+}
+body.home .story > div:not(.compare) { width: min(100%, 24rem); }
+body.home .story h2::before {
+  content: "";
+  display: block;
+  width: 2.6rem;
+  border-top: 3px solid var(--amber);
+  margin-bottom: 1.2rem;
+}
+body.home .story > img {
+  width: min(85%, 268px);
+  height: auto;
+  border-radius: 1.45rem;
+  box-shadow: 0 15px 35px #562a1526;
+}
+body.home .compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.4rem;
+}
+body.home .compare img { width: 100%; height: auto; display: block; }
+body.home .interactive { display: block; aspect-ratio: 4 / 5; }
+body.home .interactive img { height: 100%; object-fit: cover; object-position: center 44%; }
+body.home .interactive img + img {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+body.home .compare input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+body.home .compare:focus-within { outline: 3px solid var(--teal); outline-offset: 4px; }
+body.home .handle {
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: 3px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 5px #2b1d1899;
+  pointer-events: none;
+}
+body.home .handle::after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  text-align: center;
+  font: bold 26px/48px system-ui;
+  background: white;
+  color: var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 3px 12px #2b1d1833;
+}
+body.home .gallery-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-bottom: 1.6rem;
+}
+body.home .controls { white-space: nowrap; }
+body.home button {
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+  color: var(--teal);
+  background: transparent;
+  width: 44px;
+  height: 44px;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+body.home button:hover:enabled { background: var(--teal); color: white; }
+body.home button:disabled { border-color: var(--line); color: #715d51; cursor: default; }
+body.home .gallery {
+  display: flex;
+  gap: clamp(.8rem, 2vw, 1.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--teal) var(--line);
+  scrollbar-width: thin;
+  padding-bottom: 1rem;
+}
+body.home figure { flex: 0 0 min(76%, 285px); margin: 0; scroll-snap-align: start; }
+body.home figure img { display: block; width: 100%; height: auto; border-radius: 1.1rem; }
+body.home figcaption { margin-top: .8rem; font: bold 1.18rem var(--serif); }
+body.home .closing div { max-width: 35rem; margin: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  body.home .gallery { scroll-behavior: smooth; }
+}
+@media (max-width: 680px) {
+  body.home .story { grid-template-columns: 1fr; gap: 1.4rem; }
+  body.home .story > img { order: 1; width: min(78%, 260px); }
+  body.home .compare { max-width: 440px; }
+  body.home .story > div:not(.compare) { width: min(100%, 440px); }
+  body.home .story p:last-child { margin-bottom: 0; }
+}
